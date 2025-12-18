@@ -1,73 +1,93 @@
-# React + TypeScript + Vite
+# GBV Support Platform: Trauma-Informed AI Assistance
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### 🕊️ Project Description
 
-Currently, two official plugins are available:
+This platform is a secure, trauma-informed digital space designed to support survivors of Gender-Based Violence (GBV). It provides an empathetic AI assistant that offers immediate validation and resources without compromising privacy. The system also features a real-time **Volunteer Registry** and an **SOS Trigger** that uses geolocation to identify nearby help within a 5km radius.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Core Principles:**
 
-## React Compiler
+* **Privacy First:** Chat histories are stored only on the user's local device; the backend does not persist sensitive conversations.
+* **Validation:** Every AI interaction begins with validating the user's courage.
+* **Rapid Response:** One-tap SOS functionality connecting survivors to Nigeria’s emergency lines and local volunteers.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+### 🛠️ Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Layer | Technology |
+| --- | --- |
+| **Frontend** | React.js, Axios, CSS Modules |
+| **Backend** | FastAPI (Python), Uvicorn |
+| **AI Engine** | Google Gemini 2.0 Flash SDK |
+| **Tunneling** | Ngrok (for local-to-web testing) |
+| **Storage** | Local JSON (Volunteer Registry) |
+| **Protocols** | REST API, Haversine Distance Algorithm |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 🚀 Installation & Run Instructions
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+#### 1. Backend Setup (Colab/Python)
+
+1. Open the backend script in Google Colab or a local Python environment.
+2. Install dependencies:
+```bash
+pip install google-genai fastapi uvicorn pyngrok nest-asyncio
+
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. Add your Gemini API Key to your environment secrets as `gender_based_viole`.
+4. Run the script to generate the **Ngrok Public URL**.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+#### 2. Frontend Setup (React)
+
+1. Clone the repository and navigate to the folder:
+```bash
+git clone [your-repo-link]
+cd frontend
+
 ```
+
+
+2. Install dependencies:
+```bash
+npm install
+
+```
+
+
+3. In `apiService.js`, replace `BASE_URL` with your Ngrok Public URL.
+4. Start the development server:
+```bash
+npm start
+
+```
+
+
+
+---
+
+### 🤖 How We Used AI
+
+We integrated **Gemini 2.0 Flash** as the core intelligence of the platform. Rather than a standard chatbot, we used **System Instructions** to enforce a "Trauma-Informed Logic" layer:
+
+* **Persona Shaping:** We programmed the AI to prioritize empathy and non-judgmental language over information density.
+* **Safety Guardrails:** The AI is instructed to detect danger keywords and immediately provide the Nigerian emergency contacts (112 and 0800 002 2222).
+* **Privacy-Centric Context:** The AI processes conversation history sent from the frontend to maintain context, but the backend is designed to "forget" the interaction the moment the response is sent.
+
+---
+
+### 👥 Team Members
+
+* **Oladipo Joseph** – Backend Development, AI Integration & Logic
+* **Oluwasemilore Tolu** – Research & Technical Support
+* **Chidebere Ameachi** - UI/UX designer
+
+---
+
+### 🛡️ Safety Warning
+
+*This tool is an MVP (Minimum Viable Product). In life-threatening situations, always contact emergency services directly via 112.*
+
+---
